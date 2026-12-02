@@ -498,21 +498,21 @@ with tab_viradinha:
         else:
             st.write(f"{i+1}º → 🥇 {f['nome']}")
 
-    st.divider()
+            st.divider()
 
 
-        if st.button(
-            "🏁 Fechar Viradinha",
-            key="fechar_viradinha_btn"
-        ):
+            if st.button(
+                "🏁 Fechar Viradinha",
+                key="fechar_viradinha_btn"
+            ):
 
-            fechar_viradinha()
+                fechar_viradinha()
 
-            st.success(
-            "✅ Viradinha reorganizada!"
-            )
+                st.success(
+                    "✅ Viradinha reorganizada!"
+                )
 
-            st.rerun()
+                st.rerun()
 
     viradinha = supabase.table(
         "viradinha_hoje"
