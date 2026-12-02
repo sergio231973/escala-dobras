@@ -506,6 +506,11 @@ with tab_viradinha:
                                "aceitou"
                 )
 
+                registrar_controle_viradinha(
+                     f["nome"],
+                     "aceitou"
+                )
+
                 supabase.table(
                     "viradinha_hoje"
                 ).insert({
@@ -528,12 +533,32 @@ with tab_viradinha:
                     f["nome"],
                     "recusou"
                 )
+
+                registrar_controle_viradinha(
+                    f["nome"],
+                    "recusou"
+                )
+                
                 st.rerun()
 
         else:
             st.write(f"{i+1}º → 🥇 {f['nome']}")
 
     st.divider()
+
+
+        if st.button(
+            "🏁 Fechar Viradinha",
+            key="fechar_viradinha_btn"
+        ):
+
+            fechar_viradinha()
+
+            st.success(
+            "✅ Viradinha reorganizada!"
+            )
+
+            st.rerun()
 
     viradinha = supabase.table(
         "viradinha_hoje"
