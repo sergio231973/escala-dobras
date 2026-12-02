@@ -67,6 +67,75 @@ def registrar_controle_dobra(nome, resultado):
 
 def fechar_dobra():
 
+    registros = supabase.table(
+        "controle_dobra"
+    ).select("*").order(
+        "id"
+    ).execute().data
+
+    fila_atual = get_fila(
+        "fila_dobra"
+    )
+
+    recusaram = []
+    aceitaram = []
+    participantes = []
+
+    for r in registros:
+
+        participantes.append(
+            r["nome"]
+        )
+
+        if r["resultado"] == "recusou":
+
+            recusaram.append(
+                r["nome"]
+            )
+
+        elif r["resultado"] == "aceitou":
+
+            aceitaram.append(
+                r["nome"]
+            )
+
+    nao_participaram = []
+
+    for f in fila_atual:
+
+        if f["nome"] not in participantes:
+
+            nao_participaram.append(
+                f["nome"]
+            )
+
+    nova_ordem = (
+        nao_participaram
+        + recusaram
+        + aceitaram
+    )
+
+    for posicao, nome in enumerate(
+        nova_ordem,
+        start=1
+    ):
+
+        supabase.table(
+            "fila_dobra"
+        ).update({
+            "ordem": posicao
+        }).eq(
+            "nome",
+            nome
+        ).execute()
+
+    supabase.table(
+        "controle_dobra"
+    ).delete().neq(
+        "id",
+        0
+    ).execute()
+
 
 def registrar_controle_viradinha(nome, resultado):
 
@@ -157,122 +226,7 @@ def fechar_viradinha():
     ).delete().neq(
         "id",
         0
-    ).execute()    
-
-    registros = supabase.table(
-        "controle_dobra"
-    ).select("*").order(
-        "id"
-    ).execute().data
-
-    fila_atual = get_fila(
-        "fila_dobra"
-    )
-
-    recusaram = []
-    aceitaram = []
-    participantes = []
-
-    for r in registros:
-
-        participantes.append(
-            r["nome"]
-        )
-
-        if r["resultado"] == "recusou":
-
-            recusaram.append(
-                r["nome"]
-            )
-
-        elif r["resultado"] == "aceitou":
-
-            aceitaram.append(
-                r["nome"]
-            )
-
-    nao_participaram = []
-
-    for f in fila_atual:
-
-        if f["nome"] not in participantes:
-
-            nao_participaram.append(
-                f["nome"]
-            )
-
-    nova_ordem = (
-        nao_participaram
-        + recusaram
-        + aceitaram
-    )
-
-    for posicao, nome in enumerate(
-        nova_ordem,
-        start=1
-    ):
-
-        supabase.table(
-            "fila_dobra"
-        ).update({
-            "ordem": posicao
-        }).eq(
-            "nome",
-            nome
-        ).execute()
-
-    supabase.table(
-        "controle_dobra"
-    ).delete().neq(
-        "id",
-        0
     ).execute()
-
-def salvar_backup_fila():
-
-    # Limpa backup da fila
-    supabase.table(
-        "backup_fila_dobra"
-    ).delete().neq(
-        "id",
-        0
-    ).execute()
-
-    # Salva fila atual
-    fila = get_fila(
-        "fila_dobra"
-    )
-
-    for f in fila:
-
-        supabase.table(
-            "backup_fila_dobra"
-        ).insert({
-            "nome": f["nome"],
-            "ordem": f["ordem"]
-        }).execute()
-
-    # Limpa backup da dobra
-    supabase.table(
-        "backup_dobra_hoje"
-    ).delete().neq(
-        "id",
-        0
-    ).execute()
-
-    # Salva lista da dobra
-    ficaram = supabase.table(
-        "dobra_hoje"
-    ).select("*").execute().data
-
-    for p in ficaram:
-
-        supabase.table(
-            "backup_dobra_hoje"
-        ).insert({
-            "nome": p["nome"]
-        }).execute()
-
 
 def restaurar_backup_fila():
 
