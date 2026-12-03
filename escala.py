@@ -233,45 +233,52 @@ def fechar_viradinha():
 
 def salvar_backup_fila():
 
-    supabase.table(
-        "backup_fila_dobra"
-    ).delete().neq(
-        "id",
-        0
-    ).execute()
-
-    fila = get_fila(
-        "fila_dobra"
-    )
-
-    for f in fila:
+    try:
 
         supabase.table(
             "backup_fila_dobra"
-        ).insert({
-            "nome": f["nome"],
-            "ordem": f["ordem"]
-        }).execute()
+        ).delete().neq(
+            "id",
+            0
+        ).execute()
 
-    supabase.table(
-        "backup_dobra_hoje"
-    ).delete().neq(
-        "id",
-        0
-    ).execute()
+        fila = get_fila(
+            "fila_dobra"
+        )
 
-    ficaram = supabase.table(
-        "dobra_hoje"
-    ).select("*").execute().data
+        for f in fila:
 
-    for p in ficaram:
+            supabase.table(
+                "backup_fila_dobra"
+            ).insert({
+                "nome": f["nome"],
+                "ordem": f["ordem"]
+            }).execute()
 
         supabase.table(
             "backup_dobra_hoje"
-        ).insert({
-            "nome": p["nome"]
-        }).execute()
+        ).delete().neq(
+            "id",
+            0
+        ).execute()
 
+        ficaram = supabase.table(
+            "dobra_hoje"
+        ).select("*").execute().data
+
+        for p in ficaram:
+
+            supabase.table(
+                "backup_dobra_hoje"
+            ).insert({
+                "nome": p["nome"]
+            }).execute()
+
+        st.success("✅ Backup salvo")
+
+    except Exception as e:
+
+        st.error(f"ERRO BACKUP: {e}")
 
 def restaurar_backup_fila():
 
