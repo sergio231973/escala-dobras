@@ -5,6 +5,7 @@ from datetime import datetime
 # =========================
 # CONFIG
 # =========================
+
 SUPABASE_URL = "https://rkrvvmdqkmmlqzjrkwch.supabase.co"
 SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJrcnZ2bWRxa21tbHF6anJrd2NoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1MDYxMjUsImV4cCI6MjA5ODA4MjEyNX0.7CjM3FYaW-bPfXnjeF8raJdNymBSNEZYfQwYCvYSklY"
 SENHA_ADMIN = "1234"
@@ -15,6 +16,7 @@ st.set_page_config(page_title="🎮 Escalas da Equipe", page_icon="🎮")
 # =========================
 # FUNÇÕES
 # =========================
+
 def get_fila(tabela):
     return supabase.table(tabela).select("*").order("ordem").execute().data
 
@@ -381,6 +383,7 @@ tab_dobra, tab_viradinha, tab_hist, tab_admin = st.tabs(
 # =========================
 # DOBRA
 # =========================
+
 with tab_dobra:
     fila = get_fila("fila_dobra")
 
@@ -473,6 +476,8 @@ with tab_dobra:
 # =========================
 # VIRADINHA OURO
 # =========================
+
+
 with tab_viradinha:
     fila = get_fila("fila_viradinha")
 
@@ -588,6 +593,7 @@ with tab_viradinha:
 # =========================
 # HISTÓRICO
 # =========================
+
 with tab_hist:
     st.subheader("📋 Dobras")
     for h in supabase.table("hist_dobra").select("*").order("id", desc=True).execute().data:
@@ -596,10 +602,13 @@ with tab_hist:
     st.subheader("🥇 Viradinha Ouro")
     for h in supabase.table("hist_viradinha").select("*").order("id", desc=True).execute().data:
         st.write(f"{h['nome']} — {h['acao']} — {h['data']}")
+        
 
 # =========================
 # ADMIN
 # =========================
+
+
 with tab_admin:
     senha = st.text_input("Senha do administrador", type="password")
 
