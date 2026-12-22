@@ -20,6 +20,18 @@ st.set_page_config(page_title="🎮 Escalas da Equipe", page_icon="🎮")
 def get_fila(tabela):
     return supabase.table(tabela).select("*").order("ordem").execute().data
 
+
+# =========================
+# CONTROLE DE CONSULTAS 3.0
+# =========================
+
+def proximo_para_consulta(fila, recusados):
+    for colaborador in fila:
+        if colaborador["id"] not in recusados:
+            return colaborador
+
+    return None
+
 # =========================
 # ESCALA 3.0 - NOVA LOGICA
 # =========================
