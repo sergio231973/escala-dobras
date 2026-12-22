@@ -43,8 +43,10 @@ def obter_recusados(tabela_controle):
 # =========================
 
 def proximo_para_consulta(fila, recusados):
+
     for colaborador in fila:
-        if colaborador["id"] not in recusados:
+
+        if colaborador["nome"] not in recusados:
             return colaborador
 
     return None
