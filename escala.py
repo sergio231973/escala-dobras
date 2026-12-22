@@ -21,6 +21,23 @@ def get_fila(tabela):
     return supabase.table(tabela).select("*").order("ordem").execute().data
 
 
+
+# =========================
+# MEMORIA DA RODADA 3.0
+# =========================
+
+def obter_recusados(tabela_controle):
+    registros = supabase.table(
+        tabela_controle
+    ).select("nome,resultado").execute().data
+
+    return {
+        str(r["nome"])
+        for r in registros
+        if str(r["resultado"]).lower() == "recusou"
+    }
+
+
 # =========================
 # CONTROLE DE CONSULTAS 3.0
 # =========================
