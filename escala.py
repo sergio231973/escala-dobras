@@ -460,32 +460,39 @@ with tab_dobra:
 
             col1, col2 = st.columns(2)
 
-            if col1.button("✅ Aceitar", key="dobra_aceitar"):
-                mover_fila("fila_dobra", f)
-                registrar_hist("hist_dobra", f["nome"], "aceitou")
-                registrar_controle_dobra(f["nome"],"aceitou")
-                supabase.table(
-                    "dobra_hoje"
-                ).insert({
-                    "nome": f["nome"]
+                        if col1.button("✅ Aceitar", key="dobra_aceitar"):
+                mover_aceitou("fila_dobra", proximo)
+
+                registrar_hist(
+                    "hist_dobra",
+                    proximo["nome"],
+                    "aceitou"
+                )
+
+                registrar_controle_dobra(
+                    proximo["nome"],
+                    "aceitou"
+                )
+
+                supabase.table("dobra_hoje").insert({
+                    "nome": proximo["nome"]
                 }).execute()
 
                 st.rerun()
 
             if col2.button("❌ Recusar", key="dobra_recusar"):
-                mover_fila("fila_dobra", f)
                 registrar_hist(
                     "hist_dobra",
-                    f["nome"],
+                    proximo["nome"],
                     "recusou"
                 )
 
                 registrar_controle_dobra(
-                     f["nome"],
-                     "recusou"
+                    proximo["nome"],
+                    "recusou"
                 )
-                st.rerun()
 
+                st.rerun()
         else:
             st.write(f"{i+1}º → 👷 {f['nome']}")
 
