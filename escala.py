@@ -446,6 +446,9 @@ tab_dobra, tab_viradinha, tab_hist, tab_admin = st.tabs(
 with tab_dobra:
     fila = get_fila("fila_dobra")
 
+    recusados = obter_recusados("controle_dobra")
+    proximo = proximo_para_consulta(fila, recusados)
+
     st.subheader("Fila da Dobra")
 
     st.success(f"🎯 Operador da Vez: {fila[0]['nome']}")
