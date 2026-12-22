@@ -20,6 +20,27 @@ st.set_page_config(page_title="🎮 Escalas da Equipe", page_icon="🎮")
 def get_fila(tabela):
     return supabase.table(tabela).select("*").order("ordem").execute().data
 
+# =========================
+# ESCALA 3.0 - NOVA LOGICA
+# =========================
+
+def mover_aceitou(tabela, atual):
+    fila = get_fila(tabela)
+
+    nova_fila = [
+        f for f in fila
+        if f["id"] != atual["id"]
+    ]
+
+    nova_fila.append(atual)
+
+    for posicao, colaborador in enumerate(nova_fila, start=1):
+        supabase.table(tabela).update({
+            "ordem": posicao
+        }).eq("id", colaborador["id"]).execute()
+
+
+
 def mover_fila(tabela, atual):
     fila = get_fila(tabela)
 
