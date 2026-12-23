@@ -413,9 +413,9 @@ with tab_dobra:
 
         with col1:
             if st.button("✅ Aceitar", key="dobra_aceitar"):
-                                if not mover_aceitou("fila_dobra", proximo):
+                if not mover_aceitou("fila_dobra", proximo):
                     st.error("Não foi possível movimentar o colaborador.")
-                    st.stop()
+                        st.stop()
 
                 registrar_hist(
                     "hist_dobra",
