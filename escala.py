@@ -410,6 +410,7 @@ with tab_dobra:
         )
 
         col1, col2 = st.columns(2)
+        
 
         with col1:
             if st.button("✅ Aceitar", key="dobra_aceitar"):
