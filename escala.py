@@ -27,6 +27,7 @@ def get_fila(tabela):
 # =========================
 
 def obter_recusados(tabela_controle):
+
     registros = supabase.table(
         tabela_controle
     ).select("nome,resultado").execute().data
@@ -34,7 +35,7 @@ def obter_recusados(tabela_controle):
     return {
         str(r["nome"])
         for r in registros
-        if str(r["resultado"]).lower() == "recusou"
+        if str(r["resultado"]).lower() in ("recusou", "aceitou")
     }
 
 
