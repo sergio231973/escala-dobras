@@ -439,8 +439,8 @@ with tab_dobra:
             if st.button("❌ Recusar", key="dobra_recusar"):
                 registrar_hist(
                     "hist_dobra",
-                    proximo["nome"],
-                    "recusou"
+                        proximo["nome"],
+                        "recusou"
                 )
 
                 registrar_controle_dobra(
@@ -449,7 +449,6 @@ with tab_dobra:
                 )
 
                 st.rerun()
-
     else:
         st.info(
             "✅ Todos os colaboradores foram consultados nesta rodada."
