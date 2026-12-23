@@ -539,9 +539,15 @@ with tab_viradinha:
 
     st.divider()
 
-    st.warning(
-        "⚠️ Fechamento temporariamente bloqueado até a atualização da função."
-    )
+        st.divider()
+
+    if st.button(
+        "🏁 Fechar Viradinha",
+        key="fechar_viradinha_btn"
+    ):
+        fechar_viradinha()
+        st.rerun()
+        
 
     viradinha = supabase.table(
         "viradinha_hoje"
