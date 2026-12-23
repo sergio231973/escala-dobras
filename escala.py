@@ -504,93 +504,103 @@ with tab_dobra:
         st.write("—")
 
 # =========================
-# VIRADINHA OURO
+# VIRADINHA OURO 3.0
 # =========================
-
-
 with tab_viradinha:
+
     fila = get_fila("fila_viradinha")
 
-    st.subheader("Viradinha Ouro")
+    respondidos = obter_recusados("controle_viradinha")
 
-    st.success(
-        f"🏆 Operador da Vez: {fila[0]['nome']}"
+    proximo = proximo_para_consulta(
+        fila,
+        respondidos
     )
-    for i, f in enumerate(fila):
 
-        if i == 0:
-            st.markdown(f"👉🥇 **{f['nome']}**")
+    st.subheader("🏆 Viradinha Ouro")
 
-            col1, col2 = st.columns(2)
+    if proximo:
 
-            if col1.button("✅ Aceitar", key="vir_aceitar"):
-                import time
+        st.success(
+            f"🏆 Operador da Vez: {proximo['nome']}"
+        )
 
-                with st.spinner(
-                    f"👷 {f['nome']} caminhando para a dobra..."
+        col1, col2 = st.columns(2)
+
+        with col1:
+
+            if st.button(
+                "✅ Aceitar",
+                key="vir_aceitar"
+            ):
+
+                if not mover_aceitou(
+                    "fila_viradinha",
+                    proximo
                 ):
-                    time.sleep(2)
+                    st.error(
+                        "Não foi possível movimentar o colaborador."
+                    )
+                    st.stop()
 
-                mover_fila("fila_viradinha", f)
-
-                registrar_hist("hist_viradinha",
-                               f["nome"],
-                               "aceitou"
+                registrar_hist(
+                    "hist_viradinha",
+                    proximo["nome"],
+                    "aceitou"
                 )
 
                 registrar_controle_viradinha(
-                     f["nome"],
-                     "aceitou"
+                    proximo["nome"],
+                    "aceitou"
                 )
 
                 supabase.table(
                     "viradinha_hoje"
                 ).insert({
-                    "nome": f["nome"]
+                    "nome": proximo["nome"]
                 }).execute()
 
                 st.rerun()
 
-            if col2.button("❌ Recusar", key="vir_recusar"):
-                import time
+        with col2:
 
-                with st.spinner(
-                    f"👷 {f['nome']} indo para o final da fila..."
-                ):
-                    time.sleep(2)
+            if st.button(
+                "❌ Recusar",
+                key="vir_recusar"
+            ):
 
-                mover_fila("fila_viradinha", f)
                 registrar_hist(
                     "hist_viradinha",
-                    f["nome"],
+                    proximo["nome"],
                     "recusou"
                 )
 
                 registrar_controle_viradinha(
-                    f["nome"],
+                    proximo["nome"],
                     "recusou"
                 )
-                
+
                 st.rerun()
 
-        else:
-            st.write(f"{i+1}º → 🥇 {f['nome']}")
+    else:
+
+        st.info(
+            "✅ Todos os colaboradores foram consultados nesta rodada."
+        )
+
+    st.subheader("📋 Ordem da Viradinha")
+
+    for i, f in enumerate(fila, start=1):
+
+        st.write(
+            f"{i}º → 🥇 {f['nome']}"
+        )
 
     st.divider()
 
-    if st.button(
-        "🏁 Fechar Viradinha",
-        key="fechar_viradinha_btn"
-    ):
-
-        fechar_viradinha()
-
-        st.success(
-            "✅ Viradinha reorganizada!"
-        )
-
-        st.rerun()
-
+    st.warning(
+        "⚠️ Fechamento temporariamente bloqueado até a atualização da função."
+    )
 
     viradinha = supabase.table(
         "viradinha_hoje"
@@ -603,11 +613,16 @@ with tab_viradinha:
     if viradinha:
 
         for v in viradinha:
-            st.write(f"🥇 {v['nome']}")
+
+            st.write(
+                f"🥇 {v['nome']}"
+            )
 
         if st.button(
-            "🧹 Limpar Lista da Viradinha"
+            "🧹 Limpar Lista da Viradinha",
+            key="limpar_viradinha"
         ):
+
             supabase.table(
                 "viradinha_hoje"
             ).delete().neq(
@@ -618,6 +633,7 @@ with tab_viradinha:
             st.rerun()
 
     else:
+
         st.write("—")
             
 # =========================
