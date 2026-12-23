@@ -451,23 +451,15 @@ with tab_dobra:
 
     st.subheader("Fila da Dobra")
 
-       if proximo:
-           st.success(
-               f"🎯 Operador da Vez: {proximo['nome']}"
-           )
-       else:
-           st.info(
-               "✅ Todos os colaboradores foram consultados nesta rodada."
-           )
+    if proximo:
+        st.success(
+            f"🎯 Operador da Vez: {proximo['nome']}"
+        )
 
-    for i, f in enumerate(fila):
+        col1, col2 = st.columns(2)
 
-        if i == 0:
-            st.markdown(f"👉👷 **{f['nome']}**")
-
-            col1, col2 = st.columns(2)
-
-                        if col1.button("✅ Aceitar", key="dobra_aceitar"):
+        with col1:
+            if st.button("✅ Aceitar", key="dobra_aceitar"):
                 mover_aceitou("fila_dobra", proximo)
 
                 registrar_hist(
@@ -487,7 +479,8 @@ with tab_dobra:
 
                 st.rerun()
 
-            if col2.button("❌ Recusar", key="dobra_recusar"):
+        with col2:
+            if st.button("❌ Recusar", key="dobra_recusar"):
                 registrar_hist(
                     "hist_dobra",
                     proximo["nome"],
@@ -500,10 +493,16 @@ with tab_dobra:
                 )
 
                 st.rerun()
-        else:
-            st.write(f"{i+1}º → 👷 {f['nome']}")
 
-    st.divider()
+    else:
+        st.info(
+            "✅ Todos os colaboradores foram consultados nesta rodada."
+        )
+
+    st.subheader("📋 Ordem da Fila")
+
+    for i, f in enumerate(fila, start=1):
+        st.write(f"{i}º → 👷 {f['nome']}")
 
     if st.button(
         "🏁 Fechar Dobra",
