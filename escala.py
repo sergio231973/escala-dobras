@@ -539,8 +539,6 @@ with tab_viradinha:
 
     st.divider()
 
-        st.divider()
-
     if st.button(
         "🏁 Fechar Viradinha",
         key="fechar_viradinha_btn"
