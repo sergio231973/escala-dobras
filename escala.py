@@ -168,73 +168,14 @@ def fechar_viradinha():
 
     registros = supabase.table(
         "controle_viradinha"
-    ).select("*").order(
-        "id"
-    ).execute().data
+    ).select("*").order("id").execute().data
 
-    fila_atual = get_fila(
-        "fila_viradinha"
-    )
-
-    recusaram = []
-    aceitaram = []
-    participantes = []
-
-    for r in registros:
-
-        participantes.append(
-            r["nome"]
-        )
-
-        if r["resultado"] == "recusou":
-
-            recusaram.append(
-                r["nome"]
-            )
-
-        elif r["resultado"] == "aceitou":
-
-            aceitaram.append(
-                r["nome"]
-            )
-
-    nao_participaram = []
-
-    for f in fila_atual:
-
-        if f["nome"] not in participantes:
-
-            nao_participaram.append(
-                f["nome"]
-            )
-
-    nova_ordem = (
-        nao_participaram
-        + recusaram
-        + aceitaram
-    )
-
-    for posicao, nome in enumerate(
-        nova_ordem,
-        start=1
-    ):
-
-        supabase.table(
-            "fila_viradinha"
-        ).update({
-            "ordem": posicao
-        }).eq(
-            "nome",
-            nome
-        ).execute()
+    if not registros:
+        return
 
     supabase.table(
         "controle_viradinha"
-    ).delete().neq(
-        "id",
-        0
-    ).execute()
-
+    ).delete().neq("id", 0).execute()
 
 def salvar_backup_fila():
 
