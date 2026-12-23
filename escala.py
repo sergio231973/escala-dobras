@@ -451,7 +451,14 @@ with tab_dobra:
 
     st.subheader("Fila da Dobra")
 
-    st.success(f"🎯 Operador da Vez: {fila[0]['nome']}")
+       if proximo:
+           st.success(
+               f"🎯 Operador da Vez: {proximo['nome']}"
+           )
+       else:
+           st.info(
+               "✅ Todos os colaboradores foram consultados nesta rodada."
+           )
 
     for i, f in enumerate(fila):
 
