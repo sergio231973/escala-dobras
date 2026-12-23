@@ -57,7 +57,16 @@ def proximo_para_consulta(fila, recusados):
 # =========================
 
 def mover_aceitou(tabela, atual):
+
     fila = get_fila(tabela)
+
+    if not fila:
+        return False
+
+    ids = [f["id"] for f in fila]
+
+    if atual["id"] not in ids:
+        return False
 
     nova_fila = [
         f for f in fila
@@ -71,6 +80,7 @@ def mover_aceitou(tabela, atual):
             "ordem": posicao
         }).eq("id", colaborador["id"]).execute()
 
+    return True
 
 
 def mover_fila(tabela, atual):
