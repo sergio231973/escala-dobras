@@ -408,7 +408,7 @@ with tab_dobra:
         fechar_dobra()
 
         st.success(
-            "✅ Fila reorganizada com sucesso!"
+            "✅ Rodada da Dobra encerrada com sucesso!"
         )
 
         st.rerun()
@@ -447,6 +447,8 @@ with tab_dobra:
 # =========================
 # VIRADINHA OURO 3.0
 # =========================
+
+
 with tab_viradinha:
 
     fila = get_fila("fila_viradinha")
