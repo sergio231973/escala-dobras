@@ -18,7 +18,19 @@ st.set_page_config(page_title="🎮 Escalas da Equipe", page_icon="🎮")
 # =========================
 
 def get_fila(tabela):
-    return supabase.table(tabela).select("*").order("ordem").execute().data
+    dados = (
+        supabase.table(tabela)
+        .select("*")
+        .order("ordem")
+        .execute()
+        .data
+    )
+
+    for registro in dados:
+        if "Nome" in registro:
+            registro["nome"] = registro["Nome"]
+
+    return dados
 
 
 
