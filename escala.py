@@ -157,22 +157,18 @@ def fechar_dobra():
 
 
 def registrar_controle_viradinha(nome, resultado):
-
     try:
-
         supabase.table(
             "controle_viradinha"
         ).insert({
-            "nome": str(nome),
+            "Nome": str(nome),
             "resultado": str(resultado)
         }).execute()
 
     except Exception as e:
-
         st.error(
             f"ERRO CONTROLE_VIRADINHA: {str(e)}"
         )
-
         raise
 
 
