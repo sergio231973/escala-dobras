@@ -126,22 +126,18 @@ def registrar_hist(tabela, nome, acao):
     }).execute()
 
 def registrar_controle_dobra(nome, resultado):
-
     try:
-
         supabase.table(
             "controle_dobra"
         ).insert({
-            "nome": str(nome),
+            "Nome": str(nome),
             "resultado": str(resultado)
         }).execute()
 
     except Exception as e:
-
         st.error(
             f"ERRO CONTROLE_DOBRA: {str(e)}"
         )
-
         raise
 
 
