@@ -280,7 +280,7 @@ def adicionar_colaborador(tabela, nome):
     ultima_ordem = len(fila) + 1
 
     supabase.table(tabela).insert({
-        "nome": nome,
+        "Nome": nome,
         "ordem": ultima_ordem
     }).execute()
 
