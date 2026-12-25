@@ -49,8 +49,8 @@ def obter_recusados(tabela_controle):
 
     return {
         str(r["Nome"])
-        for r in registros
-        if str(r["resultado"]).lower() in ("recusou", "aceitou")
+            for r in registros
+                if str(r["resultado"]).lower() in ("recusou", "aceitou")
     }
 
 
