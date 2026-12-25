@@ -42,7 +42,7 @@ def obter_recusados(tabela_controle):
 
     registros = (
         supabase.table(tabela_controle)
-        .select("Nome,resultado")
+       .select('"Nome",resultado')
         .execute()
         .data
     )
