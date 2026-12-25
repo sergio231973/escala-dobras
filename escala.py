@@ -247,9 +247,7 @@ def restaurar_backup_fila():
             "fila_dobra"
         ).update({
             "ordem": item["ordem"]
-        }).eq(
-            "nome",
-            item["nome"]
+        }).eq("Nome", item["nome"])
         ).execute()
 
     # Limpa dobra atual
