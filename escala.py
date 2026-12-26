@@ -224,7 +224,7 @@ def salvar_backup_fila():
             supabase.table(
                 "backup_dobra_hoje"
             ).insert({
-                "nome": p["nome"]
+                "Nome": p["nome"]
             }).execute()
 
         st.success("✅ Backup salvo")
