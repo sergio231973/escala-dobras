@@ -48,11 +48,11 @@ def obter_recusados(tabela_controle):
     )
 
     return {
-        str(r["Nome"])
-            for r in registros
-                if str(r["resultado"]).lower() in ("recusou", "aceitou")
+        str(r["nome"])
+        for r in registros
+        if str(r["resultado"]).lower() in ("recusou", "aceitou")
     }
-
+    
 
 # =========================
 # CONTROLE DE CONSULTAS 3.0
