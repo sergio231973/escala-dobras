@@ -130,7 +130,7 @@ def registrar_controle_dobra(nome, resultado):
         supabase.table(
             "controle_dobra"
         ).insert({
-            "Nome": str(nome),
+            "nome": str(nome),
             "resultado": str(resultado)
         }).execute()
 
@@ -139,6 +139,7 @@ def registrar_controle_dobra(nome, resultado):
             f"ERRO CONTROLE_DOBRA: {str(e)}"
         )
         raise
+        
 
 
 def fechar_dobra():
