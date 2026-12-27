@@ -161,7 +161,7 @@ def registrar_controle_viradinha(nome, resultado):
         supabase.table(
             "controle_viradinha"
         ).insert({
-            "Nome": str(nome),
+            "nome": str(nome),
             "resultado": str(resultado)
         }).execute()
 
