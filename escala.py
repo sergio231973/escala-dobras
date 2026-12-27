@@ -289,7 +289,7 @@ def adicionar_colaborador(tabela, nome):
 def remover_colaborador(tabela, nome):
 
     supabase.table(tabela).delete().eq(
-        "Nome", nome
+        "nome", nome
     ).execute()
 
     fila = get_fila(tabela)
@@ -300,6 +300,7 @@ def remover_colaborador(tabela, nome):
         }).eq("id", f["id"]).execute()
 
     return True
+
 
 def obter_ultima_movimentacao():
 
