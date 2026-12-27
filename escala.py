@@ -184,6 +184,7 @@ def fechar_viradinha():
     supabase.table(
         "controle_viradinha"
     ).delete().neq("id", 0).execute()
+    
 
 def salvar_backup_fila():
 
@@ -205,7 +206,7 @@ def salvar_backup_fila():
             supabase.table(
                 "backup_fila_dobra"
             ).insert({
-                "Nome": f["nome"],
+                "nome": f["nome"],
                 "ordem": f["ordem"]
             }).execute()
 
@@ -225,7 +226,7 @@ def salvar_backup_fila():
             supabase.table(
                 "backup_dobra_hoje"
             ).insert({
-                "Nome": p["nome"]
+                "nome": p["nome"]
             }).execute()
 
         st.success("✅ Backup salvo")
@@ -233,6 +234,7 @@ def salvar_backup_fila():
     except Exception as e:
 
         st.error(f"ERRO BACKUP: {e}")
+
 
 def restaurar_backup_fila():
 
