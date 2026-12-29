@@ -10,8 +10,45 @@ SUPABASE_URL = st.secrets["SUPABASE_URL"]
 SUPABASE_KEY = st.secrets["SUPABASE_KEY"]
 SENHA_ADMIN = st.secrets["SENHA_ADMIN"]
 
-supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
+cliente_original = create_client(SUPABASE_URL, SUPABASE_KEY)
 st.set_page_config(page_title="🎮 Escalas da Equipe", page_icon="🎮")
+
+
+# =========================
+# AMBIENTE DE TESTES
+# =========================
+
+TABELAS_TESTE = {
+    "fila_dobra": "teste_fila_dobra",
+    "fila_viradinha": "teste_fila_viradinha",
+    "controle_dobra": "teste_controle_dobra",
+    "controle_viradinha": "teste_controle_viradinha",
+    "hist_dobra": "teste_hist_dobra",
+    "hist_viradinha": "teste_hist_viradinha",
+    "dobra_hoje": "teste_dobra_hoje",
+    "viradinha_hoje": "teste_viradinha_hoje"
+}
+
+
+# =========================
+# PROTECAO DO AMBIENTE DE TESTES
+# =========================
+
+class SupabaseTeste:
+    def __init__(self, cliente):
+        self.cliente = cliente
+
+    def table(self, nome):
+        if nome not in TABELAS_TESTE:
+            raise ValueError(
+                f"Tabela não autorizada no ambiente de testes: {nome}"
+            )
+
+        return self.cliente.table(TABELAS_TESTE[nome])
+
+# Ativa o cliente protegido
+supabase = SupabaseTeste(cliente_original)
+
 
 # =========================
 # FUNÇÕES
